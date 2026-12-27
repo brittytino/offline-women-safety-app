@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SHE</string>
+    <string name="title_activity_main">SHE</string>
+    <string name="calculator">Calculator</string>
+    <string name="package_name">app.she.safety</string>
+    <string name="custom_url_scheme">app.she.safety</string>
+    <string name="shortcut_sos">SOS</string>
+    <string name="shortcut_sos_long">Send SOS now</string>
+</resources>

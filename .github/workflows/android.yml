@@ -1,0 +1,41 @@
+name: Android
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE: ${{ secrets.SHE_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: node scripts/licences.cjs
+      - run: npm run build:native
+      - run: ./gradlew testDebugUnitTest assembleDebug
+        working-directory: android
+      # Signed release, on version tags only. Needs the four secrets described in README.md.
+      # Skipped until they are set, or when that release was already made by hand.
+      - if: startsWith(github.ref, 'refs/tags/v') && env.KEYSTORE != ''
+        env:
+          SHE_storeFile: she-release.jks
+          SHE_storePassword: ${{ secrets.SHE_STORE_PASSWORD }}
+          SHE_keyAlias: ${{ secrets.SHE_KEY_ALIAS }}
+          SHE_keyPassword: ${{ secrets.SHE_KEY_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && exit 0
+          echo "$KEYSTORE" | base64 -d > android/she-release.jks
+          (cd android && ./gradlew assembleRelease)
+          cp android/app/build/outputs/apk/release/app-release.apk SHE.apk
+          gh release create "$GITHUB_REF_NAME" SHE.apk --generate-notes
