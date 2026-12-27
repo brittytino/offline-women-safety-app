@@ -6,7 +6,7 @@ An Android safety app that works without internet, with a 3D website to show and
 No account, no server, no tracking: everything stays on the phone.
 Open source under MIT, and built only from open source parts.
 
-**[Download the latest APK](https://github.com/brittytino/offline-women-safety-app/raw/main/public/downloads/SHE.apk)** (Android 7 or newer)
+**[Download the latest APK](https://github.com/brittytino/offline-women-safety-app/releases/latest)** (Android 7 or newer)
 
 <p>
 <img src="public/screens/home.webp" width="19%" alt="Home screen with the SOS button">
