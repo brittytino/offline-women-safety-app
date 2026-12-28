@@ -49,7 +49,7 @@ const faqs = [
 ];
 
 const team = [
-  ["Tino Britty J", "Developer", "https://www.linkedin.com/in/brittytino/"],
+  ["Tino Britty J", "Developer", "https://tinobritty.in"],
   ["Vergina Sharley MS", "Content writer", "https://www.linkedin.com/in/verginasharley18/"],
   ["Udhaysankar", "Idea pitcher", "https://www.linkedin.com/in/udhayasankar1/"],
 ];
